@@ -1,4 +1,4 @@
-import { ScrollView, View, Text, TouchableOpacity, StyleSheet } from 'react-native';
+import { ScrollView, View, Text, TouchableOpacity, BackHandler, StyleSheet } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { LinearGradient } from 'expo-linear-gradient';
 import { Ionicons } from '@expo/vector-icons';
@@ -12,11 +12,18 @@ export default function EducationScreen() {
     <View style={styles.container}>
       <StatusBar style="light" />
       <LinearGradient colors={['#1D3557', '#12253D']} style={styles.header}>
-        <SafeAreaView edges={['top']}>
-          <Text style={styles.headerTitle}>Fire Safety Education</Text>
-          <Text style={styles.headerSubtitle}>Learn, prepare, and stay safe</Text>
-        </SafeAreaView>
-      </LinearGradient>
+    <SafeAreaView edges={['top']}>
+        <View style={styles.headerRow}>
+        <TouchableOpacity style={styles.backButton} onPress={() => router.back()}>
+            <Ionicons name="chevron-back" size={20} color="#fff" />
+        </TouchableOpacity>
+        <View>
+            <Text style={styles.headerTitle}>Fire Safety Education</Text>
+            <Text style={styles.headerSubtitle}>Learn, prepare, and stay safe</Text>
+        </View>
+        </View>
+    </SafeAreaView>
+    </LinearGradient>
 
       <ScrollView contentContainerStyle={styles.scrollContent} showsVerticalScrollIndicator={false}>
         <View style={styles.grid}>
@@ -58,8 +65,10 @@ export default function EducationScreen() {
 const styles = StyleSheet.create({
   container: { flex: 1, backgroundColor: COLORS.bg },
   header: { paddingHorizontal: 20, paddingTop: 8, paddingBottom: 16 },
-  headerTitle: { fontSize: 20, fontFamily: FONTS.poppins.bold, color: '#fff', marginTop: 4 },
-  headerSubtitle: { fontSize: 12, fontFamily: FONTS.inter.regular, color: 'rgba(255,255,255,0.6)', marginTop: 2 },
+  headerTitle: { fontSize: 20, fontFamily: FONTS.poppins.bold, color: '#fff'},
+  headerSubtitle: { fontSize: 12, fontFamily: FONTS.inter.regular, color: 'rgba(255,255,255,0.6)'},
+  headerRow: { flexDirection: 'row', alignItems: 'center', gap: 12, marginTop: 4 },
+  backButton: { width: 36, height: 36, borderRadius: 12, backgroundColor: 'rgba(255,255,255,0.1)', alignItems: 'center', justifyContent: 'center' },
   scrollContent: { padding: 20, paddingBottom: 40 },
   grid: { flexDirection: 'row', flexWrap: 'wrap', gap: 12 },
   card: {
