@@ -53,6 +53,7 @@ export default function RootLayout() {
           <Stack.Screen name="(tabs)" />
           <Stack.Screen name="report" options={{ presentation: 'modal' }} />
           <Stack.Screen name="report-confirm" options={{ presentation: 'modal' }} />
+          <Stack.Screen name="reports" />
           <Stack.Screen name="myreports" />
           <Stack.Screen name="education" />
           <Stack.Screen name="contacts" />

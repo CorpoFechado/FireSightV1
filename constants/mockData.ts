@@ -181,4 +181,46 @@ export const CONTACTS = [
   { label: 'Philippine National Police', number: '117', dial: '117', icon: 'radio', color: '#457B9D', sub: 'National Emergency Hotline' },
   { label: 'Ambulance / ERMAT', number: '(043) 723-4411', dial: '+63437234411', icon: 'medkit', color: '#2A9D8F', sub: 'Medical Emergency Response' },
   { label: 'NDRRMC Hotline', number: '911', dial: '911', icon: 'call', color: '#F77F00', sub: 'Disaster Risk Reduction' },
+] as const; 
+
+export const STATUS_CONFIG: Record<string, { color: string; bg: string; label: string; icon: string }> = {
+  pending: { color: '#F4A261', bg: '#FFF7ED', label: 'Pending Verification', icon: 'time' },
+  verified: { color: '#457B9D', bg: '#EFF6FF', label: 'Verified', icon: 'checkmark-circle' },
+  dispatched: { color: '#E63946', bg: '#FFF1F2', label: 'Dispatched', icon: 'navigate' },
+  resolved: { color: '#2A9D8F', bg: '#F0FDFA', label: 'Resolved', icon: 'checkmark-circle' },
+};
+
+export const INCIDENTS = [
+  {
+    id: 'FR-2024-0142',
+    type: 'Structural Fire',
+    barangay: 'Poblacion',
+    date: 'Jul 3, 2024 · 14:32',
+    status: 'resolved',
+    description: 'Two-storey residential house fire, second floor heavily damaged. Three families displaced.',
+  },
+  {
+    id: 'FR-2024-0141',
+    type: 'Electrical Fire',
+    barangay: 'Halang',
+    date: 'Jul 2, 2024 · 09:15',
+    status: 'dispatched',
+    description: 'Electrical panel sparking inside commercial building along national highway.',
+  },
+  {
+    id: 'FR-2024-0138',
+    type: 'Grass Fire',
+    barangay: 'Bignay I',
+    date: 'Jun 28, 2024 · 16:45',
+    status: 'verified',
+    description: 'Grass fire spreading toward residential cluster near coastal road.',
+  },
+  {
+    id: 'FR-2024-0135',
+    type: 'Vehicle Fire',
+    barangay: 'Matabungkay',
+    date: 'Jun 25, 2024 · 11:20',
+    status: 'pending',
+    description: 'Motorcycle on fire near public market entrance. No injuries reported.',
+  },
 ] as const;
