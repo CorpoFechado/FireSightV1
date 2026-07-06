@@ -38,7 +38,7 @@ export default function HomeScreen() {
       </LinearGradient>
 
       <ScrollView contentContainerStyle={styles.scrollContent} showsVerticalScrollIndicator={false}>
-        <TouchableOpacity onPress={() => router.push('/report')} activeOpacity={0.9}>
+        <TouchableOpacity onPress={() => router.push('../report')} activeOpacity={0.9}>
           <LinearGradient colors={GRADIENTS.fire} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={styles.reportCta}>
             <View style={{ flex: 1 }}>
               <View style={styles.ctaBadgeRow}>
@@ -74,7 +74,7 @@ export default function HomeScreen() {
           </View>
         </View>
 
-        <TouchableOpacity style={styles.myReportsRow} onPress={() => router.push('/myreports')}>
+        <TouchableOpacity style={styles.myReportsRow} onPress={() => router.push('../myreports')}>
           <View style={styles.myReportsLeft}>
             <View style={styles.myReportsIconBox}>
               <Ionicons name="document-text" size={18} color={COLORS.navy} />
@@ -90,7 +90,7 @@ export default function HomeScreen() {
         <View style={styles.section}>
           <View style={styles.sectionHeaderRow}>
             <Text style={styles.sectionTitle}>Latest Alerts</Text>
-            <TouchableOpacity onPress={() => router.push('/(tabs)/alerts')}>
+            <TouchableOpacity onPress={() => router.push('../(tabs)/alerts')}>
               <Text style={styles.seeAll}>See all</Text>
             </TouchableOpacity>
           </View>

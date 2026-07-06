@@ -42,7 +42,7 @@ export default function ReportScreen() {
 
   const handleSubmit = () => {
     const ref = `FR-${new Date().getFullYear()}-${Math.floor(1000 + Math.random() * 9000)}`;
-    router.replace({ pathname: '/report-confirm', params: { ref } });
+    router.replace({ pathname: '../report-confirm', params: { ref } });
   };
 
   return (
